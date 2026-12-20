@@ -55,6 +55,7 @@ class CryptoAndZipTest {
             Crypto.decrypt(encrypted.toString(), decrypted.toString(), "wrong-key");
             assertFalse(Arrays.equals(Files.readAllBytes(original), Files.readAllBytes(decrypted)));
         } catch (Exception expected) {
+            assertNotNull(expected);
         }
     }
 

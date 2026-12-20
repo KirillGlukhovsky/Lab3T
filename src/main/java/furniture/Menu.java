@@ -23,6 +23,7 @@ public class Menu {
 
     private final Scanner scanner = new Scanner(System.in);
     private final FurnitureService service;
+    private final FurnitureDirector director = new FurnitureDirector();
 
     public Menu(FurnitureService service) {
         this.service = service;
@@ -90,6 +91,7 @@ public class Menu {
         System.out.println("14 - расшифровать " + ENCRYPTED_FILE + " (AES)");
         System.out.println("15 - архивировать файлы в ZIP");
         System.out.println("16 - распаковать ZIP");
+        System.out.println("17 - собрать типовой гарнитур (Builder + Director)");
         System.out.println("0  - выход");
         System.out.print("Выбор: ");
     }
@@ -154,6 +156,9 @@ public class Menu {
                 ZipArchive.unpack(ZIP_FILE, UNZIP_DIR);
                 System.out.println("Файлы распакованы в папку " + UNZIP_DIR);
                 break;
+            case "17":
+                buildPresetSet();
+                break;
             default:
                 System.out.println("Нет такого пункта");
         }
@@ -217,14 +222,56 @@ public class Menu {
         print(service.sorted(field));
     }
 
+    private void buildPresetSet() throws IOException {
+        int id = read("id: ", s -> Validator.positiveInt(s, "id"));
+        if (service.getMap().contains(id)) {
+            System.out.println("Гарнитур с таким id уже существует");
+            return;
+        }
+        int template = read("Модель фабрики (1 - Гостиная, 2 - Спальня, 3 - Кухня): ",
+                s -> Validator.positiveInt(s, "модель"));
+        int tier = read("Исполнение (1 - Стандарт, 2 - Премиум): ",
+                s -> Validator.positiveInt(s, "исполнение"));
+        FurnitureSetBuilder builder;
+        if (tier == 1) {
+            builder = new StandardFurnitureSetBuilder();
+        } else if (tier == 2) {
+            builder = new PremiumFurnitureSetBuilder();
+        } else {
+            System.out.println("Нет такого исполнения");
+            return;
+        }
+        Date releaseDate = new Date();
+        FurnitureSet built;
+        switch (template) {
+            case 1:
+                built = director.constructLivingRoom(builder, id, releaseDate);
+                break;
+            case 2:
+                built = director.constructBedroom(builder, id, releaseDate);
+                break;
+            case 3:
+                built = director.constructKitchen(builder, id, releaseDate);
+                break;
+            default:
+                System.out.println("Нет такой модели");
+                return;
+        }
+        service.add(built);
+        System.out.println("Гарнитур собран и добавлен: " + built);
+    }
+
     private FurnitureSet readSet(int id) {
-        String type = read("Тип (гостиная, спальня...): ", s -> Validator.text(s, "тип"));
-        String model = read("Модель: ", s -> Validator.text(s, "модель"));
-        String material = read("Материал: ", s -> Validator.text(s, "материал"));
-        int piecesCount = read("Количество предметов в гарнитуре: ", s -> Validator.positiveInt(s, "количество предметов"));
-        double price = read("Цена: ", Validator::parsePrice);
-        Date releaseDate = read("Дата выпуска (гггг-мм-дд): ", Validator::parseDate);
-        return new FurnitureSet(id, type, model, material, piecesCount, price, releaseDate);
+        FurnitureSetBuilder builder = new StandardFurnitureSetBuilder();
+        builder.reset();
+        builder.setId(id);
+        builder.setType(read("Тип (гостиная, спальня...): ", s -> Validator.text(s, "тип")));
+        builder.setModel(read("Модель: ", s -> Validator.text(s, "модель")));
+        builder.setMaterial(read("Материал: ", s -> Validator.text(s, "материал")));
+        builder.setPiecesCount(read("Количество предметов в гарнитуре: ", s -> Validator.positiveInt(s, "количество предметов")));
+        builder.setPrice(read("Цена: ", Validator::parsePrice));
+        builder.setReleaseDate(read("Дата выпуска (гггг-мм-дд): ", Validator::parseDate));
+        return builder.getResult();
     }
 
     private String readKey() {

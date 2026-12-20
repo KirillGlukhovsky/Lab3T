@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<furnitureSets>
+    <furnitureSet id="1">
+        <type>Гостиная</type>
+        <model>Милан</model>
+        <material>Дуб</material>
+        <piecesCount>5</piecesCount>
+        <price>45000.0</price>
+        <releaseDate>2024-03-15</releaseDate>
+    </furnitureSet>
+    <furnitureSet id="2">
+        <type>Спальня</type>
+        <model>Верона</model>
+        <material>Бук</material>
+        <piecesCount>4</piecesCount>
+        <price>38500.5</price>
+        <releaseDate>2023-11-02</releaseDate>
+    </furnitureSet>
+    <furnitureSet id="3">
+        <type>Кабинет</type>
+        <model>Берлин</model>
+        <material>Ясень</material>
+        <piecesCount>3</piecesCount>
+        <price>27000.0</price>
+        <releaseDate>2024-06-20</releaseDate>
+    </furnitureSet>
+    <furnitureSet id="4">
+        <type>Кабинет2</type>
+        <model>Берлин</model>
+        <material>Ясень</material>
+        <piecesCount>3</piecesCount>
+        <price>27000.0</price>
+        <releaseDate>2024-06-20</releaseDate>
+    </furnitureSet>
+    <furnitureSet id="8">
+        <type>душ2222</type>
+        <model>дуб</model>
+        <material>сосна</material>
+        <piecesCount>5</piecesCount>
+        <price>99990</price>
+        <releaseDate>2021-12-23</releaseDate>
+    </furnitureSet>
+</furnitureSets>

@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+password.md5
+errors.log
+archive.zip
+data.enc
+data_decrypted.txt
+unzipped/
+furniture-lab.zip

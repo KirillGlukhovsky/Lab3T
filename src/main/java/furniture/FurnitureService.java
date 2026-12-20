@@ -9,15 +9,18 @@ import java.util.List;
 public class FurnitureService {
     public static final String TXT_FILE = "data.txt";
 
+    private final DataFileConnection connection;
     private final String txtFile;
     private final ListStorage list = new ListStorage();
     private final MapStorage map = new MapStorage();
 
     public FurnitureService() {
-        this(TXT_FILE);
+        this.connection = DataFileConnection.getInstance();
+        this.txtFile = null;
     }
 
     public FurnitureService(String txtFile) {
+        this.connection = null;
         this.txtFile = txtFile;
     }
 
@@ -30,11 +33,16 @@ public class FurnitureService {
     }
 
     public void loadFromTxt() throws IOException {
-        fill(TxtFileReader.read(txtFile));
+        List<FurnitureSet> loaded = connection != null ? connection.readAll() : TxtFileReader.read(txtFile);
+        fill(loaded);
     }
 
     public void saveToTxt() throws IOException {
-        TxtFileWriter.write(txtFile, list.getAll());
+        if (connection != null) {
+            connection.writeAll(list.getAll());
+        } else {
+            TxtFileWriter.write(txtFile, list.getAll());
+        }
     }
 
     public void replaceAll(List<FurnitureSet> items) throws IOException {

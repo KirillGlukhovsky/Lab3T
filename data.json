@@ -1,0 +1,47 @@
+[
+  {
+    "type": "Гостиная",
+    "model": "Милан",
+    "material": "Дуб",
+    "piecesCount": 5,
+    "price": 45000.0,
+    "releaseDate": "2024-03-15",
+    "id": 1
+  },
+  {
+    "type": "Спальня",
+    "model": "Верона",
+    "material": "Бук",
+    "piecesCount": 4,
+    "price": 38500.5,
+    "releaseDate": "2023-11-02",
+    "id": 2
+  },
+  {
+    "type": "Кабинет",
+    "model": "Берлин",
+    "material": "Ясень",
+    "piecesCount": 3,
+    "price": 27000.0,
+    "releaseDate": "2024-06-20",
+    "id": 3
+  },
+  {
+    "type": "Кабинет2",
+    "model": "Берлин",
+    "material": "Ясень",
+    "piecesCount": 3,
+    "price": 27000.0,
+    "releaseDate": "2024-06-20",
+    "id": 4
+  },
+  {
+    "type": "душ9999",
+    "model": "дуб",
+    "material": "сосна",
+    "piecesCount": 5,
+    "price": 11111.0,
+    "releaseDate": "2021-12-23",
+    "id": 8
+  }
+]
