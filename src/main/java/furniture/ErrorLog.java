@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 public class ErrorLog {
     public static final String LOG_FILE = "errors.log";
 
-    public static void write(String message) {
+    public static synchronized void write(String message) {
         String line = LocalDateTime.now() + " " + message;
         System.out.println(line);
         try {
